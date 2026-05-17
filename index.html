@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El segle XX a Espanya — Repàs per a l'examen</title>
+<title data-i18n="page.title">El segle XX a Espanya — Repàs per a l'examen</title>
 <style>
   :root {
     --c-industrial: #8b5a3c;
@@ -35,6 +35,7 @@
     color: white;
     padding: 40px 20px 30px;
     text-align: center;
+    position: relative;
   }
   header.hero h1 {
     margin: 0 0 8px;
@@ -47,7 +48,32 @@
     font-size: 1.1rem;
   }
 
-  /* Timeline navigation */
+  .lang-switch {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    gap: 6px;
+    background: rgba(255,255,255,0.15);
+    padding: 4px;
+    border-radius: 22px;
+    backdrop-filter: blur(6px);
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .lang-switch button.active { background: white; color: #1a3a5c; }
+  .lang-switch button:not(.active):hover { background: rgba(255,255,255,0.2); }
+
   nav.timeline {
     position: sticky;
     top: 0;
@@ -75,11 +101,7 @@
   }
   nav.timeline a:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 
-  main {
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 30px 20px 60px;
-  }
+  main { max-width: 980px; margin: 0 auto; padding: 30px 20px 60px; }
 
   section.era {
     margin: 50px 0;
@@ -89,11 +111,7 @@
     box-shadow: var(--shadow);
     scroll-margin-top: 80px;
   }
-  section.era .banner {
-    padding: 24px 30px;
-    color: white;
-    position: relative;
-  }
+  section.era .banner { padding: 24px 30px; color: white; position: relative; }
   section.era .banner .year {
     font-size: 0.95rem;
     opacity: 0.85;
@@ -101,13 +119,8 @@
     text-transform: uppercase;
     margin-bottom: 6px;
   }
-  section.era .banner h2 {
-    margin: 0;
-    font-size: clamp(1.4rem, 4vw, 2rem);
-  }
-  section.era .body {
-    padding: 26px 30px 30px;
-  }
+  section.era .banner h2 { margin: 0; font-size: clamp(1.4rem, 4vw, 2rem); }
+  section.era .body { padding: 26px 30px 30px; }
   section.era .hilo {
     background: #fff8e1;
     border-left: 4px solid #f4b400;
@@ -119,7 +132,6 @@
   }
   section.era .hilo strong { color: var(--ink); font-style: normal; }
 
-  /* Era colors */
   .era-industrial .banner { background: linear-gradient(135deg, #8b5a3c, #5d3a25); }
   .era-alfons .banner    { background: linear-gradient(135deg, #c9a227, #8a6e10); }
   .era-primo .banner     { background: linear-gradient(135deg, #7a5230, #4d3520); }
@@ -136,15 +148,8 @@
     gap: 24px;
     align-items: start;
   }
-  @media (max-width: 720px) {
-    .content-grid { grid-template-columns: 1fr; }
-  }
-  .content-grid img {
-    width: 100%;
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-    display: block;
-  }
+  @media (max-width: 720px) { .content-grid { grid-template-columns: 1fr; } }
+  .content-grid img { width: 100%; border-radius: 10px; box-shadow: var(--shadow); display: block; }
   .img-caption {
     font-size: 0.85rem;
     color: var(--ink-soft);
@@ -153,11 +158,7 @@
     font-style: italic;
   }
 
-  ul.facts {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
+  ul.facts { list-style: none; padding: 0; margin: 0; }
   ul.facts li {
     padding: 8px 0 8px 28px;
     position: relative;
@@ -172,7 +173,6 @@
     font-weight: bold;
   }
 
-  /* Vocabulary tooltips */
   .vocab {
     background: #fff3cd;
     border-bottom: 2px dotted #c9a227;
@@ -181,9 +181,7 @@
     border-radius: 3px;
     position: relative;
   }
-  .vocab:hover, .vocab:focus {
-    background: #ffe082;
-  }
+  .vocab:hover, .vocab:focus { background: #ffe082; }
   .vocab::after {
     content: attr(data-def);
     position: absolute;
@@ -207,7 +205,6 @@
   }
   .vocab:hover::after, .vocab:focus::after { opacity: 1; }
 
-  /* Art grid */
   .art-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -222,17 +219,11 @@
     transition: transform 0.2s;
   }
   .art-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-  .art-card img {
-    width: 100%;
-    height: 160px;
-    object-fit: cover;
-    display: block;
-  }
+  .art-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
   .art-card .info { padding: 10px 12px; }
   .art-card h4 { margin: 0 0 4px; font-size: 1rem; color: #5b3a8b; }
   .art-card p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
 
-  /* Flashcards */
   #flashcards {
     background: linear-gradient(135deg, #fef7e0 0%, #ffe9c2 100%);
     border-radius: 18px;
@@ -240,11 +231,7 @@
     margin-top: 50px;
     text-align: center;
   }
-  #flashcards h2 {
-    margin: 0 0 6px;
-    color: #5d3a1a;
-    font-size: 1.8rem;
-  }
+  #flashcards h2 { margin: 0 0 6px; color: #5d3a1a; font-size: 1.8rem; }
   #flashcards p.intro { margin: 0 0 24px; color: #7a5230; }
   .flashcard {
     perspective: 1200px;
@@ -274,38 +261,12 @@
     box-shadow: var(--shadow);
     text-align: center;
   }
-  .flashcard-front {
-    background: white;
-    color: var(--ink);
-    border: 3px solid #c9a227;
-  }
-  .flashcard-back {
-    background: #2e7d4f;
-    color: white;
-    transform: rotateY(180deg);
-  }
-  .flashcard-front .q {
-    font-size: 1.15rem;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-  .flashcard-back .a {
-    font-size: 1.05rem;
-    line-height: 1.45;
-  }
-  .flashcard .hint {
-    position: absolute;
-    bottom: 10px;
-    font-size: 0.75rem;
-    opacity: 0.6;
-  }
-  .quiz-controls {
-    margin-top: 16px;
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
+  .flashcard-front { background: white; color: var(--ink); border: 3px solid #c9a227; }
+  .flashcard-back { background: #2e7d4f; color: white; transform: rotateY(180deg); }
+  .flashcard-front .q { font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
+  .flashcard-back .a { font-size: 1.05rem; line-height: 1.45; }
+  .flashcard .hint { position: absolute; bottom: 10px; font-size: 0.75rem; opacity: 0.6; }
+  .quiz-controls { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .quiz-controls button {
     padding: 10px 20px;
     border: none;
@@ -320,12 +281,7 @@
   .quiz-controls button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
   .quiz-controls button.success { background: #2e7d4f; }
   .quiz-controls button.repeat { background: #b13c3c; }
-  .progress {
-    margin-top: 14px;
-    font-size: 0.9rem;
-    color: #5d3a1a;
-    font-weight: 600;
-  }
+  .progress { margin-top: 14px; font-size: 0.9rem; color: #5d3a1a; font-weight: 600; }
   .done-msg {
     background: white;
     border-radius: 14px;
@@ -338,457 +294,523 @@
   .done-msg.show { display: block; }
   .done-msg h3 { color: #2e7d4f; margin: 0 0 10px; }
 
-  footer {
-    text-align: center;
-    padding: 30px 20px;
-    color: var(--ink-soft);
-    font-size: 0.85rem;
-  }
+  footer { text-align: center; padding: 30px 20px; color: var(--ink-soft); font-size: 0.85rem; }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <h1>El segle XX a Espanya</h1>
-  <p>Un viatge des de l'Alfons XIII fins a la democràcia</p>
+  <div class="lang-switch" role="group" aria-label="Idioma">
+    <button id="btn-va" class="active" type="button">Valencià</button>
+    <button id="btn-es" type="button">Castellano</button>
+  </div>
+  <h1 data-i18n="hero.title"></h1>
+  <p data-i18n="hero.subtitle"></p>
 </header>
 
-<nav class="timeline" aria-label="Navegació del temari">
-  <a href="#industrial">Revolució Industrial</a>
-  <a href="#alfons">Alfons XIII</a>
-  <a href="#primo">Primo de Rivera</a>
-  <a href="#republica">2a República</a>
-  <a href="#guerra">Guerra Civil</a>
-  <a href="#franco">Franquisme</a>
-  <a href="#democracia">Democràcia</a>
-  <a href="#sufragi">Sufragi</a>
-  <a href="#edatplata">Edat de Plata</a>
-  <a href="#art">Art</a>
-  <a href="#flashcards">Repàs ✨</a>
+<nav class="timeline" aria-label="Navegació">
+  <a href="#industrial" data-i18n="nav.industrial"></a>
+  <a href="#alfons" data-i18n="nav.alfons"></a>
+  <a href="#primo" data-i18n="nav.primo"></a>
+  <a href="#republica" data-i18n="nav.republica"></a>
+  <a href="#guerra" data-i18n="nav.guerra"></a>
+  <a href="#franco" data-i18n="nav.franco"></a>
+  <a href="#democracia" data-i18n="nav.democracia"></a>
+  <a href="#sufragi" data-i18n="nav.sufragi"></a>
+  <a href="#edatplata" data-i18n="nav.edatplata"></a>
+  <a href="#art" data-i18n="nav.art"></a>
+  <a href="#flashcards" data-i18n="nav.quiz"></a>
 </nav>
 
 <main>
 
-  <!-- ====== REVOLUCIÓ INDUSTRIAL ====== -->
   <section id="industrial" class="era era-industrial">
     <div class="banner">
-      <div class="year">FINALS DEL S. XVIII → S. XIX</div>
-      <h2>D'on venim: la Revolució Industrial</h2>
+      <div class="year" data-i18n="industrial.year"></div>
+      <h2 data-i18n="industrial.heading"></h2>
     </div>
     <div class="body">
-      <div class="hilo">
-        <strong>Hilo:</strong> abans d'entrar al segle XX, Espanya estava canviant. Apareixien fàbriques, trens i grans ciutats. Però no tot el món vivia igual: uns es feien rics i altres treballaven moltíssim per molt poc. Aquesta desigualtat és la llavor de tot el que passarà al S. XX.
-      </div>
+      <div class="hilo" data-i18n="industrial.hilo" data-i18n-html></div>
       <div class="content-grid">
-        <div>
-          <ul class="facts">
-            <li>Comença amb la <span class="vocab" data-def="Una màquina que feia girar rodes i moure trens i fàbriques amb el vapor de l'aigua bullint. Va canviar el món.">màquina de vapor</span>.</li>
-            <li>Sobretot al <strong>País Basc, Catalunya</strong> i les grans ciutats.</li>
-            <li>Millorà la inversió en infraestructures: carreteres, ponts, preses i el turisme.</li>
-            <li>Les classes baixes patien condicions laborals <strong>molt dures</strong> (jornades llarguíssimes, sous baixos, treball infantil).</li>
-            <li>La <span class="vocab" data-def="Classe social formada per comerciants, fabricants i propietaris. No eren nobles, però tenien diners.">burgesia</span> es va enriquir i va exigir més drets — es va convertir en la classe social dominant.</li>
-            <li>La majoria de la població era <span class="vocab" data-def="Que no sabia llegir ni escriure.">analfabeta</span>.</li>
-          </ul>
-        </div>
+        <div><ul class="facts" data-i18n="industrial.list" data-i18n-html></ul></div>
         <div>
           <img src="imatges/maquina-vapor.jpg" alt="Màquina de vapor de Watt" loading="lazy">
-          <div class="img-caption">Màquina de vapor de James Watt — el motor que va canviar tot.</div>
+          <div class="img-caption" data-i18n="industrial.caption"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ====== ALFONS XIII ====== -->
   <section id="alfons" class="era era-alfons">
     <div class="banner">
       <div class="year">1902 — 1923</div>
-      <h2>El regnat d'Alfons XIII</h2>
+      <h2 data-i18n="alfons.heading"></h2>
     </div>
     <div class="body">
-      <div class="hilo">
-        <strong>Hilo:</strong> el segle XX comença amb un rei jove, Alfons XIII. Vol modernitzar Espanya i fer-la més democràtica, però el país està en crisi: hi ha pobresa, una guerra al Marroc i la gent està molt descontenta. Tot es comença a torçar.
-      </div>
+      <div class="hilo" data-i18n="alfons.hilo" data-i18n-html></div>
       <div class="content-grid">
         <div>
-          <img src="imatges/alfons-xiii.jpg" alt="Retrat d'Alfons XIII" loading="lazy">
-          <div class="img-caption">Alfons XIII, rei d'Espanya (1902-1931).</div>
+          <img src="imatges/alfons-xiii.jpg" alt="Alfons XIII" loading="lazy">
+          <div class="img-caption" data-i18n="alfons.caption"></div>
         </div>
-        <div>
-          <ul class="facts">
-            <li>El país estava <strong>en crisi</strong> i es van fer reformes per afermar la <span class="vocab" data-def="Sistema en què el poble tria els seus governants votant.">democràcia</span>.</li>
-            <li>Es reduïren les hores de treball al dia.</li>
-            <li>La població estava <strong>descontenta</strong>.</li>
-            <li>El 1909 va esclatar la <strong>Guerra al Marroc</strong> — molts soldats espanyols hi van morir.</li>
-            <li>La situació es va anar fent més tensa fins que un general va prendre el poder…</li>
-          </ul>
-        </div>
+        <div><ul class="facts" data-i18n="alfons.list" data-i18n-html></ul></div>
       </div>
     </div>
   </section>
 
-  <!-- ====== PRIMO DE RIVERA ====== -->
   <section id="primo" class="era era-primo">
     <div class="banner">
       <div class="year">1923 — 1930</div>
-      <h2>Dictadura de Primo de Rivera</h2>
+      <h2 data-i18n="primo.heading"></h2>
     </div>
     <div class="body">
-      <div class="hilo">
-        <strong>Hilo:</strong> davant del caos, el general Primo de Rivera fa un <em>colp d'estat</em> el 1923 i pren el poder. Durant 7 anys no hi ha democràcia. Quan cau, es convoquen eleccions… i els republicans guanyen. Alfons XIII se'n va a l'exili.
-      </div>
+      <div class="hilo" data-i18n="primo.hilo" data-i18n-html></div>
       <div class="content-grid">
-        <div>
-          <ul class="facts">
-            <li>El general Primo de Rivera va donar un <span class="vocab" data-def="Quan un grup (sovint l'exèrcit) pren el poder per la força, sense votacions.">colp d'estat</span> el <strong>1923</strong>.</li>
-            <li>Va començar una <span class="vocab" data-def="Govern d'una sola persona que mana sense control. Ningú pot opinar contra ell.">dictadura</span>.</li>
-            <li>Es van <strong>suprimir les llibertats i els drets democràtics</strong> fins al 1930.</li>
-            <li>Quan va caure, hi va haver eleccions i les van guanyar <strong>els republicans</strong>.</li>
-            <li>Alfons XIII va decidir <strong>exiliar-se</strong> (anar-se'n del país).</li>
-          </ul>
-        </div>
+        <div><ul class="facts" data-i18n="primo.list" data-i18n-html></ul></div>
         <div>
           <img src="imatges/primo-de-rivera.jpg" alt="Miguel Primo de Rivera" loading="lazy">
-          <div class="img-caption">Miguel Primo de Rivera, dictador entre 1923 i 1930.</div>
+          <div class="img-caption" data-i18n="primo.caption"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ====== SEGONA REPÚBLICA ====== -->
   <section id="republica" class="era era-republica">
     <div class="banner">
       <div class="year">1931 — 1936</div>
-      <h2>La Segona República</h2>
+      <h2 data-i18n="republica.heading"></h2>
     </div>
     <div class="body">
-      <div class="hilo">
-        <strong>Hilo:</strong> sense rei, el 1931 es proclama la <strong>Segona República</strong>. És una època d'il·lusió i reformes: nova constitució, vot per a les dones, més escoles… Però també molta tensió entre <strong>dretes</strong> i <strong>esquerres</strong>, que acabarà esclatant en una guerra.
-      </div>
+      <div class="hilo" data-i18n="republica.hilo" data-i18n-html></div>
       <div class="content-grid">
         <div>
           <img src="imatges/republica-bandera.png" alt="Bandera de la Segona República" loading="lazy">
-          <div class="img-caption">Bandera tricolor (vermella, groga i morada) de la Segona República.</div>
+          <div class="img-caption" data-i18n="republica.caption"></div>
         </div>
-        <div>
-          <ul class="facts">
-            <li>El <strong>1931</strong> es proclama la Segona República.</li>
-            <li>Es va aprovar una <strong>constitució democràtica</strong>.</li>
-            <li>Reformes <span class="vocab" data-def="Canvis que afecten la vida de la gent: educació, treball, drets...">socials</span>, polítiques i econòmiques.</li>
-            <li>Tensió entre partits <strong>conservadors</strong> (dretes) i <strong>liberals</strong> (esquerres).</li>
-            <li>El <strong>1936</strong> es produeix un colp d'estat → comença la Guerra Civil.</li>
-          </ul>
-        </div>
+        <div><ul class="facts" data-i18n="republica.list" data-i18n-html></ul></div>
       </div>
     </div>
   </section>
 
-  <!-- ====== GUERRA CIVIL ====== -->
   <section id="guerra" class="era era-guerra">
     <div class="banner">
       <div class="year">1936 — 1939</div>
-      <h2>La Guerra Civil</h2>
+      <h2 data-i18n="guerra.heading"></h2>
     </div>
     <div class="body">
-      <div class="hilo">
-        <strong>Hilo:</strong> una part de l'exèrcit es revolta contra el govern de la República. Espanya queda partida en <strong>dos bàndols</strong> i comença una guerra entre germans que durarà 3 anys. Guanyen els revoltats, i el seu líder, Franco, manarà el país durant <strong>36 anys</strong>.
-      </div>
+      <div class="hilo" data-i18n="guerra.hilo" data-i18n-html></div>
       <div class="content-grid">
-        <div>
-          <ul class="facts">
-            <li>Des del <strong>1936 fins al 1939</strong>.</li>
-            <li>Guerra entre <strong>dos bàndols</strong>:
-              <ul>
-                <li><strong>Republicà</strong>: camperols, obrers, intel·lectuals i burgesos.</li>
-                <li><strong>Revoltat</strong>: part de l'exèrcit, burgesia i un sector de l'església.</li>
-              </ul>
-            </li>
-            <li>Va guanyar el <strong>bàndol revoltat</strong>, liderat per Francisco Franco.</li>
-            <li>Picasso va pintar <strong>«El Guernica»</strong> el 1937 per denunciar el bombardeig del poble de Gernika.</li>
-          </ul>
-        </div>
+        <div><ul class="facts" data-i18n="guerra.list" data-i18n-html></ul></div>
         <div>
           <img src="imatges/guernica.jpg" alt="El Guernica de Picasso" loading="lazy">
-          <div class="img-caption">«El Guernica» (Picasso, 1937) — denuncia el bombardeig del poble basc de Gernika.</div>
+          <div class="img-caption" data-i18n="guerra.caption"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ====== FRANQUISME ====== -->
   <section id="franco" class="era era-franco">
     <div class="banner">
       <div class="year">1939 — 1975</div>
-      <h2>La dictadura de Franco</h2>
+      <h2 data-i18n="franco.heading"></h2>
     </div>
     <div class="body">
-      <div class="hilo">
-        <strong>Hilo:</strong> Franco mana com a dictador 36 anys. Al principi hi ha gana i misèria, i es persegueix qui pensa diferent. Cap als anys 60 l'economia creix (és el <strong>desenvolupisme</strong>). El 1975 mor Franco i Espanya pot començar a tornar a ser democràtica.
-      </div>
+      <div class="hilo" data-i18n="franco.hilo" data-i18n-html></div>
       <div class="content-grid">
         <div>
           <img src="imatges/franco.jpg" alt="Francisco Franco" loading="lazy">
-          <div class="img-caption">Francisco Franco, dictador d'Espanya (1939-1975).</div>
+          <div class="img-caption" data-i18n="franco.caption"></div>
         </div>
-        <div>
-          <ul class="facts">
-            <li>Hi va haver <span class="vocab" data-def="Quan no hi ha menjar per a tothom i el govern reparteix poques quantitats per persona amb una cartilla.">racionament d'aliments</span>.</li>
-            <li>Es van <strong>reconstruir ciutats arrasades</strong> per la guerra.</li>
-            <li>Es van eliminar <strong>lleis democràtiques i llibertats</strong>.</li>
-            <li>Es va perseguir les persones contràries a la dictadura.</li>
-            <li>Als <strong>anys 60</strong> va créixer l'economia → <span class="vocab" data-def="Època en què Espanya va créixer molt econòmicament: turisme, fàbriques, cotxes... La gent vivia millor.">DESENVOLUPISME</span>.</li>
-            <li>El <strong>1975 mor Franco</strong> i comença la tornada a la democràcia.</li>
-          </ul>
-        </div>
+        <div><ul class="facts" data-i18n="franco.list" data-i18n-html></ul></div>
       </div>
     </div>
   </section>
 
-  <!-- ====== DEMOCRÀCIA ====== -->
   <section id="democracia" class="era era-democracia">
     <div class="banner">
       <div class="year">1975 — 1978</div>
-      <h2>La Transició i la Democràcia</h2>
+      <h2 data-i18n="democracia.heading"></h2>
     </div>
     <div class="body">
-      <div class="hilo">
-        <strong>Hilo:</strong> després de Franco, Espanya passa de la dictadura a la democràcia <strong>sense una nova guerra</strong>. És la «Transició». El 1978 s'aprova una <strong>Constitució</strong> que encara és la que tenim avui.
-      </div>
+      <div class="hilo" data-i18n="democracia.hilo" data-i18n-html></div>
       <div class="content-grid">
+        <div><ul class="facts" data-i18n="democracia.list" data-i18n-html></ul></div>
         <div>
-          <ul class="facts">
-            <li>Es va promulgar la <strong>Constitució el 1978</strong>.</li>
-            <li>Va tornar la democràcia i la <span class="vocab" data-def="Sistema en què hi ha un rei però qui mana de veritat és el Parlament, triat pel poble.">monarquia parlamentària</span>.</li>
-            <li>Es van configurar els <strong>partits polítics</strong>.</li>
-            <li>Hi hagué <strong>llibertat per votar</strong> i triar representants polítics.</li>
-          </ul>
-        </div>
-        <div>
-          <img src="imatges/constitucio.jpg" alt="Constitució Espanyola de 1978" loading="lazy">
-          <div class="img-caption">La Constitució Espanyola de 1978, la base de la democràcia actual.</div>
+          <img src="imatges/constitucio.jpg" alt="Constitució 1978" loading="lazy">
+          <div class="img-caption" data-i18n="democracia.caption"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ====== SUFRAGI ====== -->
   <section id="sufragi" class="era era-extra">
     <div class="banner">
-      <div class="year">CONCEPTE CLAU</div>
-      <h2>El dret universal al vot</h2>
+      <div class="year" data-i18n="sufragi.year"></div>
+      <h2 data-i18n="sufragi.heading"></h2>
     </div>
     <div class="body">
-      <div class="hilo">
-        <strong>Hilo:</strong> avui sembla normal que tothom puga votar, però fa 100 anys no era així. Les dones no podien votar a Espanya fins al <strong>1933</strong>, gràcies a <strong>Clara Campoamor</strong>.
-      </div>
+      <div class="hilo" data-i18n="sufragi.hilo" data-i18n-html></div>
       <div class="content-grid">
         <div>
           <img src="imatges/clara-campoamor.jpg" alt="Clara Campoamor" loading="lazy">
-          <div class="img-caption">Clara Campoamor, advocada que va aconseguir el vot femení a Espanya.</div>
+          <div class="img-caption" data-i18n="sufragi.caption"></div>
         </div>
-        <div>
-          <ul class="facts">
-            <li>És el <strong>dret de totes les persones majors d'edat a votar</strong> en molts països.</li>
-            <li>«Universal» vol dir <strong>per a tothom</strong>: homes i dones, rics i pobres.</li>
-            <li>A Espanya, les dones van votar per primera vegada el 1933.</li>
-          </ul>
-        </div>
+        <div><ul class="facts" data-i18n="sufragi.list" data-i18n-html></ul></div>
       </div>
     </div>
   </section>
 
-  <!-- ====== EDAT DE PLATA ====== -->
   <section id="edatplata" class="era era-extra">
     <div class="banner">
-      <div class="year">FINALS DEL S. XIX → GUERRA CIVIL</div>
-      <h2>L'Edat de Plata</h2>
+      <div class="year" data-i18n="edatplata.year"></div>
+      <h2 data-i18n="edatplata.heading"></h2>
     </div>
     <div class="body">
-      <div class="hilo">
-        <strong>Hilo:</strong> tot i les crisis polítiques, en aquesta època Espanya viu un moment brillant en cultura, ciència i educació. Per això es coneix com «Edat de Plata» (com una «edat d'or» una mica menor). La Guerra Civil ho va trencar tot.
-      </div>
-      <ul class="facts">
-        <li>Fins a la Guerra Civil hi va haver un gran desenvolupament <strong>cultural, tecnològic, industrial i educatiu</strong>.</li>
-        <li>El <strong>1910</strong> es va permetre que <strong>homes i dones</strong> pogueren <span class="vocab" data-def="Acabar la carrera universitària i aconseguir el títol.">llicenciar-se</span> a la universitat.</li>
-        <li>Destaquen <strong>escriptors</strong>: Pío Baroja, Valle-Inclán, Concha Espina.</li>
-        <li><strong>Pensadors</strong>: Ortega y Gasset.</li>
-        <li><strong>Polítics</strong>: Manuel Azaña, Clara Campoamor.</li>
-        <li><strong>Picasso</strong> va pintar «El Guernica» el 1937.</li>
-      </ul>
+      <div class="hilo" data-i18n="edatplata.hilo" data-i18n-html></div>
+      <ul class="facts" data-i18n="edatplata.list" data-i18n-html></ul>
     </div>
   </section>
 
-  <!-- ====== ART ====== -->
   <section id="art" class="era era-art">
     <div class="banner">
       <div class="year">S. XIX — S. XX</div>
-      <h2>L'art dels segles XIX i XX</h2>
+      <h2 data-i18n="art.heading"></h2>
     </div>
     <div class="body">
-      <div class="hilo">
-        <strong>Hilo:</strong> al llarg d'aquests dos segles, els artistes passen de <strong>copiar la realitat</strong> tal com és, a <strong>inventar formes noves</strong>. Per què? Perquè s'inventa la fotografia, i ja no cal pintar com una foto. L'art es fa lliure.
-      </div>
+      <div class="hilo" data-i18n="art.hilo" data-i18n-html></div>
 
-      <h3 style="margin-top: 22px; color: #5b3a8b;">Estils del segle XIX i principis del XX</h3>
+      <h3 style="margin-top: 22px; color: #5b3a8b;" data-i18n="art.styles.title"></h3>
       <div class="art-grid">
         <div class="art-card">
           <img src="imatges/neoclassicisme.jpg" alt="Neoclassicisme" loading="lazy">
-          <div class="info">
-            <h4>Neoclassicisme</h4>
-            <p>Representa l'art grec i romà.</p>
-          </div>
+          <div class="info"><h4 data-i18n="art.neo.title"></h4><p data-i18n="art.neo.desc" data-i18n-html></p></div>
         </div>
         <div class="art-card">
-          <img src="imatges/romanticisme-goya.jpg" alt="Romanticisme - Goya" loading="lazy">
-          <div class="info">
-            <h4>Romanticisme</h4>
-            <p>Sentiments i emocions. Pintor: <strong>Goya</strong>.</p>
-          </div>
+          <img src="imatges/romanticisme-goya.jpg" alt="Romanticisme" loading="lazy">
+          <div class="info"><h4 data-i18n="art.rom.title"></h4><p data-i18n="art.rom.desc" data-i18n-html></p></div>
         </div>
         <div class="art-card">
           <img src="imatges/realisme.jpg" alt="Realisme" loading="lazy">
-          <div class="info">
-            <h4>Realisme</h4>
-            <p>Pinta la vida quotidiana tal com és.</p>
-          </div>
+          <div class="info"><h4 data-i18n="art.real.title"></h4><p data-i18n="art.real.desc" data-i18n-html></p></div>
         </div>
         <div class="art-card">
-          <img src="imatges/impressionisme.jpg" alt="Impressionisme - Sorolla" loading="lazy">
-          <div class="info">
-            <h4>Impressionisme</h4>
-            <p>Llum i colors. Pintor: <strong>Sorolla</strong>.</p>
-          </div>
+          <img src="imatges/impressionisme.jpg" alt="Impressionisme" loading="lazy">
+          <div class="info"><h4 data-i18n="art.imp.title"></h4><p data-i18n="art.imp.desc" data-i18n-html></p></div>
         </div>
         <div class="art-card">
-          <img src="imatges/postimpressionisme.jpg" alt="Postimpressionisme - Van Gogh" loading="lazy">
-          <div class="info">
-            <h4>Postimpressionisme</h4>
-            <p><strong>Van Gogh</strong>, Cézanne, Gauguin.</p>
-          </div>
+          <img src="imatges/postimpressionisme.jpg" alt="Postimpressionisme" loading="lazy">
+          <div class="info"><h4 data-i18n="art.post.title"></h4><p data-i18n="art.post.desc" data-i18n-html></p></div>
         </div>
         <div class="art-card">
-          <img src="imatges/modernisme.jpg" alt="Modernisme - Gaudí" loading="lazy">
-          <div class="info">
-            <h4>Modernisme</h4>
-            <p>Formes corbes de la natura. Arquitecte: <strong>Gaudí</strong>.</p>
-          </div>
+          <img src="imatges/modernisme.jpg" alt="Modernisme" loading="lazy">
+          <div class="info"><h4 data-i18n="art.mod.title"></h4><p data-i18n="art.mod.desc" data-i18n-html></p></div>
         </div>
       </div>
 
-      <h3 style="margin-top: 30px; color: #5b3a8b;">L'art del segle XX: les avantguardes</h3>
-      <ul class="facts">
-        <li>Van aparéixer <strong>dues tècniques noves</strong>: la <strong>fotografia</strong> i el <strong>cinema</strong>.</li>
-        <li>Els artistes ja no busquen reproduir la realitat exactament (la foto ja ho fa) → busquen <strong>l'abstracte</strong> i la <strong>llibertat d'expressió</strong>.</li>
-        <li>L'<span class="vocab" data-def="Art molt nou i trencador. «Avantguarda» vol dir 'els que van al davant'.">art d'avantguarda</span> va començar a l'<strong>Exposició Universal de París de 1900</strong>.</li>
-      </ul>
+      <h3 style="margin-top: 30px; color: #5b3a8b;" data-i18n="art.vang.title"></h3>
+      <ul class="facts" data-i18n="art.vang.list" data-i18n-html></ul>
 
       <div class="art-grid" style="margin-top: 20px;">
         <div class="art-card">
           <img src="imatges/guernica.jpg" alt="Cubisme" loading="lazy">
-          <div class="info">
-            <h4>Cubisme</h4>
-            <p>Figures formades per cubs i formes geomètriques (Picasso).</p>
-          </div>
+          <div class="info"><h4 data-i18n="art.cub.title"></h4><p data-i18n="art.cub.desc"></p></div>
         </div>
         <div class="art-card">
           <img src="imatges/expressionisme.jpg" alt="Expressionisme" loading="lazy">
-          <div class="info">
-            <h4>Expressionisme</h4>
-            <p>Mostra emocions fortes i exagerades.</p>
-          </div>
+          <div class="info"><h4 data-i18n="art.exp.title"></h4><p data-i18n="art.exp.desc"></p></div>
         </div>
         <div class="art-card">
           <img src="imatges/futurisme.jpg" alt="Futurisme" loading="lazy">
-          <div class="info">
-            <h4>Futurisme</h4>
-            <p>Velocitat, màquines i moviment.</p>
-          </div>
+          <div class="info"><h4 data-i18n="art.fut.title"></h4><p data-i18n="art.fut.desc"></p></div>
         </div>
         <div class="art-card">
-          <img src="imatges/surrealisme.jpg" alt="Surrealisme - Dalí" loading="lazy">
-          <div class="info">
-            <h4>Surrealisme</h4>
-            <p>Món dels somnis i la imaginació (Dalí).</p>
-          </div>
+          <img src="imatges/surrealisme.jpg" alt="Surrealisme" loading="lazy">
+          <div class="info"><h4 data-i18n="art.sur.title"></h4><p data-i18n="art.sur.desc"></p></div>
         </div>
         <div class="art-card">
           <img src="imatges/abstracte.jpg" alt="Art abstracte" loading="lazy">
-          <div class="info">
-            <h4>Art abstracte</h4>
-            <p>Només formes i colors, sense figures reconeixibles.</p>
-          </div>
+          <div class="info"><h4 data-i18n="art.abs.title"></h4><p data-i18n="art.abs.desc"></p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ====== FLASHCARDS ====== -->
   <section id="flashcards">
-    <h2>🎴 Targetes de repàs</h2>
-    <p class="intro">Llig la pregunta, pensa la resposta i toca la targeta per girar-la.</p>
-
+    <h2 data-i18n="quiz.title"></h2>
+    <p class="intro" data-i18n="quiz.intro"></p>
     <div id="card-container">
       <div class="flashcard" id="current-card">
         <div class="flashcard-inner">
           <div class="flashcard-front">
-            <div class="q" id="card-q">Carregant...</div>
-            <div class="hint">Toca per veure la resposta</div>
+            <div class="q" id="card-q">…</div>
+            <div class="hint" data-i18n="quiz.hint.front"></div>
           </div>
           <div class="flashcard-back">
             <div class="a" id="card-a"></div>
-            <div class="hint">Toca per tornar a la pregunta</div>
+            <div class="hint" data-i18n="quiz.hint.back"></div>
           </div>
         </div>
       </div>
-
       <div class="quiz-controls">
-        <button class="repeat" id="btn-repeat">🔁 Repassar-la</button>
-        <button class="success" id="btn-know">✅ Ja la sé</button>
+        <button class="repeat" id="btn-repeat" data-i18n="quiz.repeat"></button>
+        <button class="success" id="btn-know" data-i18n="quiz.know"></button>
       </div>
-      <div class="progress" id="progress">Targeta 1 de —</div>
+      <div class="progress" id="progress"></div>
     </div>
-
     <div class="done-msg" id="done-msg">
-      <h3>🎉 Acabat!</h3>
-      <p>Has repassat totes les targetes. Si vols, pots tornar a començar.</p>
-      <button onclick="startQuiz()" style="margin-top:10px;padding:10px 24px;border:none;border-radius:24px;background:#2e7d4f;color:white;font-weight:600;cursor:pointer;font-size:1rem;">Tornar a començar</button>
+      <h3 data-i18n="quiz.done.title"></h3>
+      <p data-i18n="quiz.done.text"></p>
+      <button id="btn-restart" style="margin-top:10px;padding:10px 24px;border:none;border-radius:24px;background:#2e7d4f;color:white;font-weight:600;cursor:pointer;font-size:1rem;" data-i18n="quiz.restart"></button>
     </div>
   </section>
 
 </main>
 
-<footer>
-  Pàgina de repàs feta amb cura per a l'examen del S. XX · Imatges: Wikimedia Commons
-</footer>
+<footer data-i18n="footer"></footer>
 
 <script>
-  // === Flashcards data ===
-  const allCards = [
-    { q: "Quins anys va regnar Alfons XIII?", a: "Des de 1902 fins a 1931." },
-    { q: "Per què la població estava descontenta amb Alfons XIII?", a: "Perquè el país estava en crisi i hi havia la guerra al Marroc (1917)." },
-    { q: "Qui va fer un colp d'estat el 1923 i va instaurar una dictadura?", a: "El general Primo de Rivera. La dictadura va durar fins al 1930." },
-    { q: "Què va passar després que caigueren Primo de Rivera?", a: "Hi va haver eleccions, les van guanyar els republicans i Alfons XIII se'n va anar a l'exili." },
-    { q: "Quan es va proclamar la Segona República?", a: "El 1931." },
+const I18N = {
+  va: {
+    "page.title": "El segle XX a Espanya — Repàs per a l'examen",
+    "hero.title": "El segle XX a Espanya",
+    "hero.subtitle": "Un viatge des d'Alfons XIII fins a la democràcia",
+
+    "nav.industrial": "Revolució Industrial",
+    "nav.alfons": "Alfons XIII",
+    "nav.primo": "Primo de Rivera",
+    "nav.republica": "2a República",
+    "nav.guerra": "Guerra Civil",
+    "nav.franco": "Franquisme",
+    "nav.democracia": "Democràcia",
+    "nav.sufragi": "Sufragi",
+    "nav.edatplata": "Edat de Plata",
+    "nav.art": "Art",
+    "nav.quiz": "Repàs ✨",
+
+    "industrial.year": "FINALS DEL S. XVIII → S. XIX",
+    "industrial.heading": "D'on venim: la Revolució Industrial",
+    "industrial.hilo": "<strong>Fil:</strong> abans d'entrar al segle XX, Espanya estava canviant. Apareixien fàbriques, trens i grans ciutats. Però no tot el món vivia igual: uns es feien rics i altres treballaven moltíssim per molt poc. Esta desigualtat és la llavor de tot el que passarà al S. XX.",
+    "industrial.list": "<li>Comença amb la <span class=\"vocab\" data-def=\"Una màquina que feia girar rodes i moure trens i fàbriques amb el vapor de l'aigua bullint. Va canviar el món.\">màquina de vapor</span>.</li><li>Sobretot al <strong>País Basc, Catalunya</strong> i les grans ciutats.</li><li>Millorà la inversió en infraestructures: carreteres, ponts, preses i el turisme.</li><li>Les classes baixes patien condicions laborals <strong>molt dures</strong> (jornades llarguíssimes, sous baixos, treball infantil).</li><li>La <span class=\"vocab\" data-def=\"Classe social formada per comerciants, fabricants i propietaris. No eren nobles, però tenien diners.\">burgesia</span> es va enriquir i va exigir més drets — es va convertir en la classe social dominant.</li><li>La majoria de la població era <span class=\"vocab\" data-def=\"Que no sabia llegir ni escriure.\">analfabeta</span>.</li>",
+    "industrial.caption": "Màquina de vapor de James Watt — el motor que va canviar tot.",
+
+    "alfons.heading": "El regnat d'Alfons XIII",
+    "alfons.hilo": "<strong>Fil:</strong> el segle XX comença amb un rei jove, Alfons XIII. Vol modernitzar Espanya i fer-la més democràtica, però el país està en crisi: hi ha pobresa, una guerra al Marroc i la gent està molt descontenta. Tot es comença a torçar.",
+    "alfons.list": "<li>El país estava <strong>en crisi</strong> i es van fer reformes per a afermar la <span class=\"vocab\" data-def=\"Sistema en què el poble tria els seus governants votant.\">democràcia</span>.</li><li>Es reduïren les hores de treball al dia.</li><li>La població estava <strong>descontenta</strong>.</li><li>En 1909 va esclatar la <strong>Guerra al Marroc</strong> — molts soldats espanyols hi van morir.</li><li>La situació es va anar fent més tensa fins que un general va prendre el poder…</li>",
+    "alfons.caption": "Alfons XIII, rei d'Espanya (1902-1931).",
+
+    "primo.heading": "Dictadura de Primo de Rivera",
+    "primo.hilo": "<strong>Fil:</strong> davant del caos, el general Primo de Rivera fa un <em>colp d'estat</em> en 1923 i pren el poder. Durant 7 anys no hi ha democràcia. Quan cau, es convoquen eleccions… i els republicans guanyen. Alfons XIII se'n va a l'exili.",
+    "primo.list": "<li>El general Primo de Rivera va donar un <span class=\"vocab\" data-def=\"Quan un grup (sovint l'exèrcit) pren el poder per la força, sense votacions.\">colp d'estat</span> en <strong>1923</strong>.</li><li>Va començar una <span class=\"vocab\" data-def=\"Govern d'una sola persona que mana sense control. Ningú pot opinar contra ell.\">dictadura</span>.</li><li>Es van <strong>suprimir les llibertats i els drets democràtics</strong> fins al 1930.</li><li>Quan va caure, hi hagué eleccions i les van guanyar <strong>els republicans</strong>.</li><li>Alfons XIII va decidir <strong>exiliar-se</strong> (anar-se'n del país).</li>",
+    "primo.caption": "Miguel Primo de Rivera, dictador entre 1923 i 1930.",
+
+    "republica.heading": "La Segona República",
+    "republica.hilo": "<strong>Fil:</strong> sense rei, en 1931 es proclama la <strong>Segona República</strong>. És una època d'il·lusió i reformes: nova constitució, vot per a les dones, més escoles… Però també molta tensió entre <strong>dretes</strong> i <strong>esquerres</strong>, que acabarà esclatant en una guerra.",
+    "republica.list": "<li>En <strong>1931</strong> es proclama la Segona República.</li><li>Es va aprovar una <strong>constitució democràtica</strong>.</li><li>Reformes <span class=\"vocab\" data-def=\"Canvis que afecten la vida de la gent: educació, treball, drets...\">socials</span>, polítiques i econòmiques.</li><li>Tensió entre partits <strong>conservadors</strong> (dretes) i <strong>liberals</strong> (esquerres).</li><li>En <strong>1936</strong> es produïx un colp d'estat → comença la Guerra Civil.</li>",
+    "republica.caption": "Bandera tricolor (roja, groga i morada) de la Segona República.",
+
+    "guerra.heading": "La Guerra Civil",
+    "guerra.hilo": "<strong>Fil:</strong> una part de l'exèrcit es revolta contra el govern de la República. Espanya queda partida en <strong>dos bàndols</strong> i comença una guerra entre germans que durarà 3 anys. Guanyen els revoltats, i el seu líder, Franco, manarà el país durant <strong>36 anys</strong>.",
+    "guerra.list": "<li>De <strong>1936 fins a 1939</strong>.</li><li>Guerra entre <strong>dos bàndols</strong>:<ul><li><strong>Republicà</strong>: llauradors, obrers, intel·lectuals i burgesos.</li><li><strong>Revoltat</strong>: part de l'exèrcit, burgesia i un sector de l'església.</li></ul></li><li>Va guanyar el <strong>bàndol revoltat</strong>, encapçalat per Francisco Franco.</li><li>Picasso va pintar <strong>«El Guernica»</strong> en 1937 per a denunciar el bombardeig del poble de Gernika.</li>",
+    "guerra.caption": "«El Guernica» (Picasso, 1937) — denuncia el bombardeig del poble basc de Gernika.",
+
+    "franco.heading": "La dictadura de Franco",
+    "franco.hilo": "<strong>Fil:</strong> Franco mana com a dictador durant 36 anys. Al principi hi ha fam i misèria, i es perseguix qui pensa diferent. Cap als anys 60 l'economia creix (és el <strong>desenvolupisme</strong>). En 1975 mor Franco i Espanya pot començar a tornar a ser democràtica.",
+    "franco.list": "<li>Hi hagué <span class=\"vocab\" data-def=\"Quan no hi ha menjar per a tots i el govern repartix poques quantitats per persona amb una cartilla.\">racionament d'aliments</span>.</li><li>Es van <strong>reconstruir ciutats arrasades</strong> per la guerra.</li><li>Es van eliminar <strong>lleis democràtiques i llibertats</strong>.</li><li>Es perseguí les persones contràries a la dictadura.</li><li>En els <strong>anys 60</strong> va créixer l'economia → <span class=\"vocab\" data-def=\"Època en què Espanya va créixer molt econòmicament: turisme, fàbriques, cotxes... La gent vivia millor.\">DESENVOLUPISME</span>.</li><li>En <strong>1975 mor Franco</strong> i comença la tornada a la democràcia.</li>",
+    "franco.caption": "Francisco Franco, dictador d'Espanya (1939-1975).",
+
+    "democracia.heading": "La Transició i la Democràcia",
+    "democracia.hilo": "<strong>Fil:</strong> després de Franco, Espanya passa de la dictadura a la democràcia <strong>sense una nova guerra</strong>. És la «Transició». En 1978 s'aprova una <strong>Constitució</strong> que encara és la que tenim hui.",
+    "democracia.list": "<li>Es va promulgar la <strong>Constitució en 1978</strong>.</li><li>Va tornar la democràcia i la <span class=\"vocab\" data-def=\"Sistema en què hi ha un rei però qui mana de veritat és el Parlament, triat pel poble.\">monarquia parlamentària</span>.</li><li>Es van configurar els <strong>partits polítics</strong>.</li><li>Hi hagué <strong>llibertat per a votar</strong> i triar representants polítics.</li>",
+    "democracia.caption": "La Constitució Espanyola de 1978 (publicada al BOE) — la base de la democràcia actual.",
+
+    "sufragi.year": "CONCEPTE CLAU",
+    "sufragi.heading": "El dret universal al vot",
+    "sufragi.hilo": "<strong>Fil:</strong> hui pareix normal que tots puguen votar, però fa 100 anys no era així. Les dones no podien votar a Espanya fins al <strong>1933</strong>, gràcies a <strong>Clara Campoamor</strong>.",
+    "sufragi.list": "<li>És el <strong>dret de totes les persones majors d'edat a votar</strong> en molts països.</li><li>«Universal» vol dir <strong>per a tots</strong>: hòmens i dones, rics i pobres.</li><li>A Espanya, les dones van votar per primera vegada en 1933.</li>",
+    "sufragi.caption": "Clara Campoamor, advocada que va aconseguir el vot femení a Espanya.",
+
+    "edatplata.year": "FINALS DEL S. XIX → GUERRA CIVIL",
+    "edatplata.heading": "L'Edat de Plata",
+    "edatplata.hilo": "<strong>Fil:</strong> tot i les crisis polítiques, en esta època Espanya viu un moment brillant en cultura, ciència i educació. Per això es coneix com «Edat de Plata» (com una «edat d'or» una miqueta menor). La Guerra Civil ho va trencar tot.",
+    "edatplata.list": "<li>Fins a la Guerra Civil hi hagué un gran desenvolupament <strong>cultural, tecnològic, industrial i educatiu</strong>.</li><li>En <strong>1910</strong> es va permetre que <strong>hòmens i dones</strong> pogueren <span class=\"vocab\" data-def=\"Acabar la carrera universitària i aconseguir el títol.\">llicenciar-se</span> a la universitat.</li><li>Destaquen <strong>escriptors</strong>: Pío Baroja, Valle-Inclán, Concha Espina.</li><li><strong>Pensadors</strong>: Ortega y Gasset.</li><li><strong>Polítics</strong>: Manuel Azaña, Clara Campoamor.</li><li><strong>Picasso</strong> va pintar «El Guernica» en 1937.</li>",
+
+    "art.heading": "L'art dels segles XIX i XX",
+    "art.hilo": "<strong>Fil:</strong> al llarg d'estos dos segles, els artistes passen de <strong>copiar la realitat</strong> tal com és, a <strong>inventar formes noves</strong>. Per què? Perquè s'inventa la fotografia, i ja no cal pintar com una foto. L'art es fa lliure.",
+    "art.styles.title": "Estils del segle XIX i principis del XX",
+    "art.neo.title": "Neoclassicisme",
+    "art.neo.desc": "Representa l'art grec i romà.",
+    "art.rom.title": "Romanticisme",
+    "art.rom.desc": "Sentiments i emocions. Pintor: <strong>Goya</strong>.",
+    "art.real.title": "Realisme",
+    "art.real.desc": "Pinta la vida quotidiana tal com és.",
+    "art.imp.title": "Impressionisme",
+    "art.imp.desc": "Llum i colors. Pintor: <strong>Sorolla</strong>.",
+    "art.post.title": "Postimpressionisme",
+    "art.post.desc": "<strong>Van Gogh</strong>, Cézanne, Gauguin.",
+    "art.mod.title": "Modernisme",
+    "art.mod.desc": "Formes corbes de la natura. Arquitecte: <strong>Gaudí</strong>.",
+    "art.vang.title": "L'art del segle XX: les avantguardes",
+    "art.vang.list": "<li>Van aparéixer <strong>dues tècniques noves</strong>: la <strong>fotografia</strong> i el <strong>cinema</strong>.</li><li>Els artistes ja no busquen reproduir la realitat exactament (la foto ja ho fa) → busquen <strong>l'abstracte</strong> i la <strong>llibertat d'expressió</strong>.</li><li>L'<span class=\"vocab\" data-def=\"Art molt nou i trencador. «Avantguarda» vol dir 'els que van al davant'.\">art d'avantguarda</span> va començar a l'<strong>Exposició Universal de París en 1900</strong>.</li>",
+    "art.cub.title": "Cubisme",
+    "art.cub.desc": "Figures formades per cubs i formes geomètriques (Picasso).",
+    "art.exp.title": "Expressionisme",
+    "art.exp.desc": "Mostra emocions fortes i exagerades.",
+    "art.fut.title": "Futurisme",
+    "art.fut.desc": "Velocitat, màquines i moviment.",
+    "art.sur.title": "Surrealisme",
+    "art.sur.desc": "Món dels somnis i la imaginació (Dalí, Tanguy, Magritte).",
+    "art.abs.title": "Art abstracte",
+    "art.abs.desc": "Només formes i colors, sense figures reconeixibles.",
+
+    "quiz.title": "🎴 Targetes de repàs",
+    "quiz.intro": "Llig la pregunta, pensa la resposta i toca la targeta per a girar-la.",
+    "quiz.hint.front": "Toca per a veure la resposta",
+    "quiz.hint.back": "Toca per a tornar a la pregunta",
+    "quiz.repeat": "🔁 Repassar-la",
+    "quiz.know": "✅ Ja la sé",
+    "quiz.progress": "Targeta {done} de {total} (queden {left} després d'esta)",
+    "quiz.done.title": "🎉 Acabat!",
+    "quiz.done.text": "Has repassat totes les targetes. Si vols, pots tornar a començar.",
+    "quiz.restart": "Tornar a començar",
+
+    "footer": "Pàgina de repàs feta amb cura per a l'examen del S. XX · Imatges: Wikimedia Commons"
+  },
+
+  es: {
+    "page.title": "El siglo XX en España — Repaso para el examen",
+    "hero.title": "El siglo XX en España",
+    "hero.subtitle": "Un viaje desde Alfonso XIII hasta la democracia",
+
+    "nav.industrial": "Revolución Industrial",
+    "nav.alfons": "Alfonso XIII",
+    "nav.primo": "Primo de Rivera",
+    "nav.republica": "2ª República",
+    "nav.guerra": "Guerra Civil",
+    "nav.franco": "Franquismo",
+    "nav.democracia": "Democracia",
+    "nav.sufragi": "Sufragio",
+    "nav.edatplata": "Edad de Plata",
+    "nav.art": "Arte",
+    "nav.quiz": "Repaso ✨",
+
+    "industrial.year": "FINALES DEL S. XVIII → S. XIX",
+    "industrial.heading": "De dónde venimos: la Revolución Industrial",
+    "industrial.hilo": "<strong>Hilo:</strong> antes de entrar en el siglo XX, España estaba cambiando. Aparecían fábricas, trenes y grandes ciudades. Pero no todo el mundo vivía igual: unos se hacían ricos y otros trabajaban muchísimo por muy poco. Esta desigualdad es la semilla de todo lo que pasará en el S. XX.",
+    "industrial.list": "<li>Empieza con la <span class=\"vocab\" data-def=\"Una máquina que hacía girar ruedas y mover trenes y fábricas con el vapor del agua hirviendo. Cambió el mundo.\">máquina de vapor</span>.</li><li>Sobre todo en el <strong>País Vasco, Cataluña</strong> y las grandes ciudades.</li><li>Mejoró la inversión en infraestructuras: carreteras, puentes, presas y el turismo.</li><li>Las clases bajas sufrían condiciones laborales <strong>muy duras</strong> (jornadas larguísimas, sueldos bajos, trabajo infantil).</li><li>La <span class=\"vocab\" data-def=\"Clase social formada por comerciantes, fabricantes y propietarios. No eran nobles, pero tenían dinero.\">burguesía</span> se enriqueció y exigió más derechos — se convirtió en la clase social dominante.</li><li>La mayoría de la población era <span class=\"vocab\" data-def=\"Que no sabía leer ni escribir.\">analfabeta</span>.</li>",
+    "industrial.caption": "Máquina de vapor de James Watt — el motor que lo cambió todo.",
+
+    "alfons.heading": "El reinado de Alfonso XIII",
+    "alfons.hilo": "<strong>Hilo:</strong> el siglo XX empieza con un rey joven, Alfonso XIII. Quiere modernizar España y hacerla más democrática, pero el país está en crisis: hay pobreza, una guerra en Marruecos y la gente está muy descontenta. Todo empieza a torcerse.",
+    "alfons.list": "<li>El país estaba <strong>en crisis</strong> y se hicieron reformas para afianzar la <span class=\"vocab\" data-def=\"Sistema en el que el pueblo elige a sus gobernantes votando.\">democracia</span>.</li><li>Se redujeron las horas de trabajo al día.</li><li>La población estaba <strong>descontenta</strong>.</li><li>En 1909 estalló la <strong>Guerra de Marruecos</strong> — muchos soldados españoles murieron allí.</li><li>La situación se fue tensando hasta que un general tomó el poder…</li>",
+    "alfons.caption": "Alfonso XIII, rey de España (1902-1931).",
+
+    "primo.heading": "Dictadura de Primo de Rivera",
+    "primo.hilo": "<strong>Hilo:</strong> ante el caos, el general Primo de Rivera da un <em>golpe de estado</em> en 1923 y toma el poder. Durante 7 años no hay democracia. Cuando cae, se convocan elecciones… y los republicanos ganan. Alfonso XIII se va al exilio.",
+    "primo.list": "<li>El general Primo de Rivera dio un <span class=\"vocab\" data-def=\"Cuando un grupo (a menudo el ejército) toma el poder por la fuerza, sin votaciones.\">golpe de estado</span> en <strong>1923</strong>.</li><li>Empezó una <span class=\"vocab\" data-def=\"Gobierno de una sola persona que manda sin control. Nadie puede opinar contra ella.\">dictadura</span>.</li><li>Se <strong>suprimieron las libertades y los derechos democráticos</strong> hasta 1930.</li><li>Cuando cayó, hubo elecciones y las ganaron <strong>los republicanos</strong>.</li><li>Alfonso XIII decidió <strong>exiliarse</strong> (irse del país).</li>",
+    "primo.caption": "Miguel Primo de Rivera, dictador entre 1923 y 1930.",
+
+    "republica.heading": "La Segunda República",
+    "republica.hilo": "<strong>Hilo:</strong> sin rey, en 1931 se proclama la <strong>Segunda República</strong>. Es una época de ilusión y reformas: nueva constitución, voto para las mujeres, más escuelas… Pero también mucha tensión entre <strong>derechas</strong> e <strong>izquierdas</strong>, que acabará estallando en una guerra.",
+    "republica.list": "<li>En <strong>1931</strong> se proclama la Segunda República.</li><li>Se aprobó una <strong>constitución democrática</strong>.</li><li>Reformas <span class=\"vocab\" data-def=\"Cambios que afectan a la vida de la gente: educación, trabajo, derechos...\">sociales</span>, políticas y económicas.</li><li>Tensión entre partidos <strong>conservadores</strong> (derechas) y <strong>liberales</strong> (izquierdas).</li><li>En <strong>1936</strong> se produce un golpe de estado → empieza la Guerra Civil.</li>",
+    "republica.caption": "Bandera tricolor (roja, amarilla y morada) de la Segunda República.",
+
+    "guerra.heading": "La Guerra Civil",
+    "guerra.hilo": "<strong>Hilo:</strong> una parte del ejército se rebela contra el gobierno de la República. España queda partida en <strong>dos bandos</strong> y empieza una guerra entre hermanos que durará 3 años. Ganan los sublevados, y su líder, Franco, mandará el país durante <strong>36 años</strong>.",
+    "guerra.list": "<li>De <strong>1936 a 1939</strong>.</li><li>Guerra entre <strong>dos bandos</strong>:<ul><li><strong>Republicano</strong>: campesinos, obreros, intelectuales y burgueses.</li><li><strong>Sublevado</strong>: parte del ejército, burguesía y un sector de la iglesia.</li></ul></li><li>Ganó el <strong>bando sublevado</strong>, liderado por Francisco Franco.</li><li>Picasso pintó <strong>«El Guernica»</strong> en 1937 para denunciar el bombardeo del pueblo de Gernika.</li>",
+    "guerra.caption": "«El Guernica» (Picasso, 1937) — denuncia el bombardeo del pueblo vasco de Gernika.",
+
+    "franco.heading": "La dictadura de Franco",
+    "franco.hilo": "<strong>Hilo:</strong> Franco manda como dictador durante 36 años. Al principio hay hambre y miseria, y se persigue a quien piensa distinto. Hacia los años 60 la economía crece (es el <strong>desarrollismo</strong>). En 1975 muere Franco y España puede empezar a volver a ser democrática.",
+    "franco.list": "<li>Hubo <span class=\"vocab\" data-def=\"Cuando no hay comida para todos y el gobierno reparte pocas cantidades por persona con una cartilla.\">racionamiento de alimentos</span>.</li><li>Se <strong>reconstruyeron ciudades arrasadas</strong> por la guerra.</li><li>Se eliminaron <strong>leyes democráticas y libertades</strong>.</li><li>Se persiguió a las personas contrarias a la dictadura.</li><li>En los <strong>años 60</strong> creció la economía → <span class=\"vocab\" data-def=\"Época en la que España creció mucho económicamente: turismo, fábricas, coches... La gente vivía mejor.\">DESARROLLISMO</span>.</li><li>En <strong>1975 muere Franco</strong> y empieza la vuelta a la democracia.</li>",
+    "franco.caption": "Francisco Franco, dictador de España (1939-1975).",
+
+    "democracia.heading": "La Transición y la Democracia",
+    "democracia.hilo": "<strong>Hilo:</strong> después de Franco, España pasa de la dictadura a la democracia <strong>sin una nueva guerra</strong>. Es la «Transición». En 1978 se aprueba una <strong>Constitución</strong> que sigue siendo la que tenemos hoy.",
+    "democracia.list": "<li>Se promulgó la <strong>Constitución en 1978</strong>.</li><li>Volvió la democracia y la <span class=\"vocab\" data-def=\"Sistema en el que hay un rey pero quien manda de verdad es el Parlamento, elegido por el pueblo.\">monarquía parlamentaria</span>.</li><li>Se configuraron los <strong>partidos políticos</strong>.</li><li>Hubo <strong>libertad para votar</strong> y elegir representantes políticos.</li>",
+    "democracia.caption": "La Constitución Española de 1978 (publicada en el BOE) — la base de la democracia actual.",
+
+    "sufragi.year": "CONCEPTO CLAVE",
+    "sufragi.heading": "El derecho universal al voto",
+    "sufragi.hilo": "<strong>Hilo:</strong> hoy parece normal que todos puedan votar, pero hace 100 años no era así. Las mujeres no podían votar en España hasta <strong>1933</strong>, gracias a <strong>Clara Campoamor</strong>.",
+    "sufragi.list": "<li>Es el <strong>derecho de todas las personas mayores de edad a votar</strong> en muchos países.</li><li>«Universal» quiere decir <strong>para todos</strong>: hombres y mujeres, ricos y pobres.</li><li>En España, las mujeres votaron por primera vez en 1933.</li>",
+    "sufragi.caption": "Clara Campoamor, abogada que consiguió el voto femenino en España.",
+
+    "edatplata.year": "FINALES DEL S. XIX → GUERRA CIVIL",
+    "edatplata.heading": "La Edad de Plata",
+    "edatplata.hilo": "<strong>Hilo:</strong> a pesar de las crisis políticas, en esta época España vive un momento brillante en cultura, ciencia y educación. Por eso se conoce como «Edad de Plata» (como una «edad de oro» un poquito menor). La Guerra Civil lo rompió todo.",
+    "edatplata.list": "<li>Hasta la Guerra Civil hubo un gran desarrollo <strong>cultural, tecnológico, industrial y educativo</strong>.</li><li>En <strong>1910</strong> se permitió que <strong>hombres y mujeres</strong> pudieran <span class=\"vocab\" data-def=\"Acabar la carrera universitaria y conseguir el título.\">licenciarse</span> en la universidad.</li><li>Destacan <strong>escritores</strong>: Pío Baroja, Valle-Inclán, Concha Espina.</li><li><strong>Pensadores</strong>: Ortega y Gasset.</li><li><strong>Políticos</strong>: Manuel Azaña, Clara Campoamor.</li><li><strong>Picasso</strong> pintó «El Guernica» en 1937.</li>",
+
+    "art.heading": "El arte de los siglos XIX y XX",
+    "art.hilo": "<strong>Hilo:</strong> a lo largo de estos dos siglos, los artistas pasan de <strong>copiar la realidad</strong> tal como es, a <strong>inventar formas nuevas</strong>. ¿Por qué? Porque se inventa la fotografía, y ya no hace falta pintar como una foto. El arte se vuelve libre.",
+    "art.styles.title": "Estilos del siglo XIX y principios del XX",
+    "art.neo.title": "Neoclasicismo",
+    "art.neo.desc": "Representa el arte griego y romano.",
+    "art.rom.title": "Romanticismo",
+    "art.rom.desc": "Sentimientos y emociones. Pintor: <strong>Goya</strong>.",
+    "art.real.title": "Realismo",
+    "art.real.desc": "Pinta la vida cotidiana tal como es.",
+    "art.imp.title": "Impresionismo",
+    "art.imp.desc": "Luz y colores. Pintor: <strong>Sorolla</strong>.",
+    "art.post.title": "Postimpresionismo",
+    "art.post.desc": "<strong>Van Gogh</strong>, Cézanne, Gauguin.",
+    "art.mod.title": "Modernismo",
+    "art.mod.desc": "Formas curvas de la naturaleza. Arquitecto: <strong>Gaudí</strong>.",
+    "art.vang.title": "El arte del siglo XX: las vanguardias",
+    "art.vang.list": "<li>Aparecieron <strong>dos técnicas nuevas</strong>: la <strong>fotografía</strong> y el <strong>cine</strong>.</li><li>Los artistas ya no buscan reproducir la realidad exactamente (la foto ya lo hace) → buscan <strong>lo abstracto</strong> y la <strong>libertad de expresión</strong>.</li><li>El <span class=\"vocab\" data-def=\"Arte muy nuevo y rompedor. «Vanguardia» quiere decir 'los que van delante'.\">arte de vanguardia</span> empezó en la <strong>Exposición Universal de París en 1900</strong>.</li>",
+    "art.cub.title": "Cubismo",
+    "art.cub.desc": "Figuras formadas por cubos y formas geométricas (Picasso).",
+    "art.exp.title": "Expresionismo",
+    "art.exp.desc": "Muestra emociones fuertes y exageradas.",
+    "art.fut.title": "Futurismo",
+    "art.fut.desc": "Velocidad, máquinas y movimiento.",
+    "art.sur.title": "Surrealismo",
+    "art.sur.desc": "Mundo de los sueños y la imaginación (Dalí, Tanguy, Magritte).",
+    "art.abs.title": "Arte abstracto",
+    "art.abs.desc": "Solo formas y colores, sin figuras reconocibles.",
+
+    "quiz.title": "🎴 Tarjetas de repaso",
+    "quiz.intro": "Lee la pregunta, piensa la respuesta y toca la tarjeta para girarla.",
+    "quiz.hint.front": "Toca para ver la respuesta",
+    "quiz.hint.back": "Toca para volver a la pregunta",
+    "quiz.repeat": "🔁 Repasarla",
+    "quiz.know": "✅ Ya me la sé",
+    "quiz.progress": "Tarjeta {done} de {total} (quedan {left} después de esta)",
+    "quiz.done.title": "🎉 ¡Acabado!",
+    "quiz.done.text": "Has repasado todas las tarjetas. Si quieres, puedes volver a empezar.",
+    "quiz.restart": "Volver a empezar",
+
+    "footer": "Página de repaso hecha con cariño para el examen del S. XX · Imágenes: Wikimedia Commons"
+  }
+};
+
+const CARDS = {
+  va: [
+    { q: "Quins anys va regnar Alfons XIII?", a: "De 1902 a 1931." },
+    { q: "Per què la població estava descontenta amb Alfons XIII?", a: "Perquè el país estava en crisi i hi havia la guerra al Marroc (1909)." },
+    { q: "Qui va fer un colp d'estat en 1923 i va instaurar una dictadura?", a: "El general Primo de Rivera. La dictadura va durar fins al 1930." },
+    { q: "Què va passar després de la caiguda de Primo de Rivera?", a: "Hi hagué eleccions, les van guanyar els republicans i Alfons XIII se'n va anar a l'exili." },
+    { q: "Quan es va proclamar la Segona República?", a: "En 1931." },
     { q: "Què va aprovar la Segona República?", a: "Una constitució democràtica i reformes socials, polítiques i econòmiques." },
     { q: "Qui s'enfrontava políticament durant la Segona República?", a: "Els partits conservadors (dretes) i els liberals (esquerres)." },
-    { q: "Quan va començar la Guerra Civil i per què?", a: "El 1936, per un colp d'estat contra el govern de la República." },
-    { q: "Quins eren els dos bàndols de la Guerra Civil?", a: "El republicà (camperols, obrers, intel·lectuals i burgesos) i el revoltat (part de l'exèrcit, burgesia i un sector de l'església)." },
-    { q: "Qui va guanyar la Guerra Civil?", a: "El bàndol revoltat, liderat per Francisco Franco." },
-    { q: "Quants anys va durar la dictadura de Franco?", a: "36 anys: des de 1939 fins a 1975." },
-    { q: "Què va passar amb el menjar després de la guerra?", a: "Hi va haver racionament d'aliments (poc menjar per persona, repartit amb cartilla)." },
-    { q: "Què va passar a l'economia espanyola als anys 60?", a: "Va créixer molt. Aquesta època s'anomena el DESENVOLUPISME." },
-    { q: "Quan va morir Franco?", a: "El 1975. Després es va recuperar la democràcia." },
-    { q: "Quan es va promulgar la Constitució espanyola actual?", a: "El 1978." },
+    { q: "Quan va començar la Guerra Civil i per què?", a: "En 1936, per un colp d'estat contra el govern de la República." },
+    { q: "Quins eren els dos bàndols de la Guerra Civil?", a: "El republicà (llauradors, obrers, intel·lectuals i burgesos) i el revoltat (part de l'exèrcit, burgesia i un sector de l'església)." },
+    { q: "Qui va guanyar la Guerra Civil?", a: "El bàndol revoltat, encapçalat per Francisco Franco." },
+    { q: "Quants anys va durar la dictadura de Franco?", a: "36 anys: de 1939 a 1975." },
+    { q: "Què va passar amb el menjar després de la guerra?", a: "Hi hagué racionament d'aliments (poc menjar per persona, repartit amb cartilla)." },
+    { q: "Què va passar a l'economia espanyola en els anys 60?", a: "Va créixer molt. Esta època s'anomena el DESENVOLUPISME." },
+    { q: "Quan va morir Franco?", a: "En 1975. Després es va recuperar la democràcia." },
+    { q: "Quan es va promulgar la Constitució espanyola actual?", a: "En 1978." },
     { q: "Quin sistema polític tenim a Espanya des de 1978?", a: "Una monarquia parlamentària democràtica." },
-    { q: "Què és el dret universal al vot?", a: "El dret de totes les persones majors d'edat a votar. «Universal» vol dir per a tothom: homes i dones, rics i pobres." },
+    { q: "Què és el dret universal al vot?", a: "El dret de totes les persones majors d'edat a votar. «Universal» vol dir per a tots: hòmens i dones, rics i pobres." },
     { q: "Quan va començar la Revolució Industrial i amb què?", a: "A finals del segle XVIII, amb la màquina de vapor." },
     { q: "On va arrelar més la Revolució Industrial a Espanya?", a: "Al País Basc, a Catalunya i a les grans ciutats." },
     { q: "Quina classe social es va fer dominant amb la Revolució Industrial?", a: "La burgesia (comerciants, fabricants, propietaris)." },
-    { q: "Per què es diu Edat de Plata a aquesta època?", a: "Perquè fins a la Guerra Civil hi va haver un gran desenvolupament cultural, tecnològic, industrial i educatiu." },
-    { q: "Què va passar el 1910 amb la universitat?", a: "Es va permetre que homes i dones pogueren llicenciar-se." },
+    { q: "Per què es diu Edat de Plata a esta època?", a: "Perquè fins a la Guerra Civil hi hagué un gran desenvolupament cultural, tecnològic, industrial i educatiu." },
+    { q: "Què va passar en 1910 amb la universitat?", a: "Es va permetre que hòmens i dones pogueren llicenciar-se." },
     { q: "Anomena un escriptor de l'Edat de Plata.", a: "Pío Baroja, Valle-Inclán o Concha Espina." },
     { q: "Qui va ser un gran pensador de l'Edat de Plata?", a: "Ortega y Gasset." },
     { q: "Anomena dos polítics importants de l'Edat de Plata.", a: "Manuel Azaña i Clara Campoamor." },
-    { q: "Qui va pintar El Guernica i quan?", a: "Picasso, el 1937." },
+    { q: "Qui va pintar El Guernica i quan?", a: "Picasso, en 1937." },
     { q: "Quins són els estils artístics del S. XIX–XX?", a: "Neoclassicisme, Romanticisme, Realisme, Impressionisme, Postimpressionisme i Modernisme." },
     { q: "Quin estil representava l'art grec i romà?", a: "El Neoclassicisme." },
     { q: "De quin estil és Goya?", a: "Del Romanticisme." },
@@ -797,74 +819,140 @@
     { q: "De quin estil és Gaudí?", a: "Del Modernisme." },
     { q: "Quines dues tècniques noves van aparéixer al S. XX?", a: "La fotografia i el cinema." },
     { q: "Per què al S. XX els artistes ja no copien la realitat exactament?", a: "Perquè la fotografia ja la representa, així que busquen l'abstracte i la llibertat d'expressió." },
-    { q: "On i quan va començar l'art d'avantguarda?", a: "A l'Exposició Universal de París, el 1900." },
+    { q: "On i quan va començar l'art d'avantguarda?", a: "A l'Exposició Universal de París, en 1900." },
     { q: "Anomena les avantguardes del S. XX.", a: "Cubisme, Expressionisme, Futurisme, Surrealisme i Art Abstracte." }
-  ];
+  ],
+  es: [
+    { q: "¿En qué años reinó Alfonso XIII?", a: "De 1902 a 1931." },
+    { q: "¿Por qué estaba descontenta la población con Alfonso XIII?", a: "Porque el país estaba en crisis y hubo la guerra de Marruecos (1909)." },
+    { q: "¿Quién dio un golpe de estado en 1923 e instauró una dictadura?", a: "El general Primo de Rivera. La dictadura duró hasta 1930." },
+    { q: "¿Qué pasó después de la caída de Primo de Rivera?", a: "Hubo elecciones, las ganaron los republicanos y Alfonso XIII se fue al exilio." },
+    { q: "¿Cuándo se proclamó la Segunda República?", a: "En 1931." },
+    { q: "¿Qué aprobó la Segunda República?", a: "Una constitución democrática y reformas sociales, políticas y económicas." },
+    { q: "¿Quiénes se enfrentaban políticamente durante la Segunda República?", a: "Los partidos conservadores (derechas) y los liberales (izquierdas)." },
+    { q: "¿Cuándo empezó la Guerra Civil y por qué?", a: "En 1936, por un golpe de estado contra el gobierno de la República." },
+    { q: "¿Cuáles eran los dos bandos de la Guerra Civil?", a: "El republicano (campesinos, obreros, intelectuales y burgueses) y el sublevado (parte del ejército, burguesía y un sector de la iglesia)." },
+    { q: "¿Quién ganó la Guerra Civil?", a: "El bando sublevado, liderado por Francisco Franco." },
+    { q: "¿Cuántos años duró la dictadura de Franco?", a: "36 años: de 1939 a 1975." },
+    { q: "¿Qué pasó con la comida después de la guerra?", a: "Hubo racionamiento de alimentos (poca comida por persona, repartida con cartilla)." },
+    { q: "¿Qué pasó con la economía española en los años 60?", a: "Creció mucho. Esta época se llama el DESARROLLISMO." },
+    { q: "¿Cuándo murió Franco?", a: "En 1975. Después se recuperó la democracia." },
+    { q: "¿Cuándo se promulgó la Constitución española actual?", a: "En 1978." },
+    { q: "¿Qué sistema político tenemos en España desde 1978?", a: "Una monarquía parlamentaria democrática." },
+    { q: "¿Qué es el derecho universal al voto?", a: "El derecho de todas las personas mayores de edad a votar. «Universal» quiere decir para todos: hombres y mujeres, ricos y pobres." },
+    { q: "¿Cuándo empezó la Revolución Industrial y con qué?", a: "A finales del siglo XVIII, con la máquina de vapor." },
+    { q: "¿Dónde arraigó más la Revolución Industrial en España?", a: "En el País Vasco, en Cataluña y en las grandes ciudades." },
+    { q: "¿Qué clase social se hizo dominante con la Revolución Industrial?", a: "La burguesía (comerciantes, fabricantes, propietarios)." },
+    { q: "¿Por qué se llama Edad de Plata a esta época?", a: "Porque hasta la Guerra Civil hubo un gran desarrollo cultural, tecnológico, industrial y educativo." },
+    { q: "¿Qué pasó en 1910 con la universidad?", a: "Se permitió que hombres y mujeres pudieran licenciarse." },
+    { q: "Nombra un escritor de la Edad de Plata.", a: "Pío Baroja, Valle-Inclán o Concha Espina." },
+    { q: "¿Quién fue un gran pensador de la Edad de Plata?", a: "Ortega y Gasset." },
+    { q: "Nombra dos políticos importantes de la Edad de Plata.", a: "Manuel Azaña y Clara Campoamor." },
+    { q: "¿Quién pintó El Guernica y cuándo?", a: "Picasso, en 1937." },
+    { q: "¿Cuáles son los estilos artísticos del S. XIX–XX?", a: "Neoclasicismo, Romanticismo, Realismo, Impresionismo, Postimpresionismo y Modernismo." },
+    { q: "¿Qué estilo representaba el arte griego y romano?", a: "El Neoclasicismo." },
+    { q: "¿De qué estilo es Goya?", a: "Del Romanticismo." },
+    { q: "¿De qué estilo es Sorolla?", a: "Del Impresionismo." },
+    { q: "Nombra pintores del Postimpresionismo.", a: "Van Gogh, Cézanne y Gauguin." },
+    { q: "¿De qué estilo es Gaudí?", a: "Del Modernismo." },
+    { q: "¿Qué dos técnicas nuevas aparecieron en el S. XX?", a: "La fotografía y el cine." },
+    { q: "¿Por qué en el S. XX los artistas ya no copian la realidad exactamente?", a: "Porque la fotografía ya la representa, así que buscan lo abstracto y la libertad de expresión." },
+    { q: "¿Dónde y cuándo empezó el arte de vanguardia?", a: "En la Exposición Universal de París, en 1900." },
+    { q: "Nombra las vanguardias del S. XX.", a: "Cubismo, Expresionismo, Futurismo, Surrealismo y Arte Abstracto." }
+  ]
+};
 
-  let queue = [];
-  let currentIdx = 0;
-  let totalCards = 0;
+let currentLang = localStorage.getItem('lang') || 'va';
 
-  function shuffle(arr) {
-    const a = [...arr];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
+function applyLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+  document.documentElement.lang = (lang === 'va') ? 'ca-ES' : 'es-ES';
+  const dict = I18N[lang];
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = dict[key];
+    if (val === undefined) return;
+    if (el.hasAttribute('data-i18n-html')) {
+      el.innerHTML = val;
+    } else {
+      el.textContent = val;
     }
-    return a;
-  }
-
-  function startQuiz() {
-    queue = shuffle(allCards);
-    currentIdx = 0;
-    totalCards = queue.length;
-    document.getElementById('done-msg').classList.remove('show');
-    document.getElementById('card-container').style.display = 'block';
-    showCard();
-  }
-
-  function showCard() {
-    if (queue.length === 0) {
-      document.getElementById('card-container').style.display = 'none';
-      document.getElementById('done-msg').classList.add('show');
-      return;
-    }
-    const card = queue[0];
-    const flashcard = document.getElementById('current-card');
-    flashcard.classList.remove('flipped');
-    document.getElementById('card-q').textContent = card.q;
-    document.getElementById('card-a').textContent = card.a;
-    const done = totalCards - queue.length + 1;
-    document.getElementById('progress').textContent = `Targeta ${done} de ${totalCards} (queden ${queue.length - 1} després d'aquesta)`;
-  }
-
-  document.getElementById('current-card').addEventListener('click', function() {
-    this.classList.toggle('flipped');
   });
 
-  document.getElementById('btn-know').addEventListener('click', function(e) {
-    e.stopPropagation();
-    queue.shift();
-    showCard();
-  });
-
-  document.getElementById('btn-repeat').addEventListener('click', function(e) {
-    e.stopPropagation();
-    const card = queue.shift();
-    if (card) queue.push(card);
-    showCard();
-  });
+  document.getElementById('btn-va').classList.toggle('active', lang === 'va');
+  document.getElementById('btn-es').classList.toggle('active', lang === 'es');
 
   startQuiz();
+}
 
-  // Smooth scroll for timeline nav
-  document.querySelectorAll('nav.timeline a').forEach(a => {
-    a.addEventListener('click', function(e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+document.getElementById('btn-va').addEventListener('click', () => applyLang('va'));
+document.getElementById('btn-es').addEventListener('click', () => applyLang('es'));
+
+let queue = [];
+let totalCards = 0;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  queue = shuffle(CARDS[currentLang]);
+  totalCards = queue.length;
+  document.getElementById('done-msg').classList.remove('show');
+  document.getElementById('card-container').style.display = 'block';
+  showCard();
+}
+
+function showCard() {
+  if (queue.length === 0) {
+    document.getElementById('card-container').style.display = 'none';
+    document.getElementById('done-msg').classList.add('show');
+    return;
+  }
+  const card = queue[0];
+  document.getElementById('current-card').classList.remove('flipped');
+  document.getElementById('card-q').textContent = card.q;
+  document.getElementById('card-a').textContent = card.a;
+  const done = totalCards - queue.length + 1;
+  const template = I18N[currentLang]['quiz.progress'];
+  document.getElementById('progress').textContent = template
+    .replace('{done}', done)
+    .replace('{total}', totalCards)
+    .replace('{left}', queue.length - 1);
+}
+
+document.getElementById('current-card').addEventListener('click', function() {
+  this.classList.toggle('flipped');
+});
+document.getElementById('btn-know').addEventListener('click', function(e) {
+  e.stopPropagation();
+  queue.shift();
+  showCard();
+});
+document.getElementById('btn-repeat').addEventListener('click', function(e) {
+  e.stopPropagation();
+  const card = queue.shift();
+  if (card) queue.push(card);
+  showCard();
+});
+document.getElementById('btn-restart').addEventListener('click', startQuiz);
+
+document.querySelectorAll('nav.timeline a').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+});
+
+applyLang(currentLang);
 </script>
 
 </body>
